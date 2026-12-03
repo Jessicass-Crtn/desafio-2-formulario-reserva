@@ -1,0 +1,40 @@
+/*cores da paleta principal */
+
+:root {
+--cor-roxo: #443876;
+--cor-coral: #fb6d63;
+--cor-destaque: #E43A12;
+
+/* paleta para leitura */
+
+--fundo-pagina: #f7f7fb;
+--branco-cartao: #ffffff;
+--borda-campo: #d8dbe6;
+--texto-principal: #1e1e2f;
+--texto-segundario: #5c6075;
+}
+
+* {
+   box-sizing: border-box;
+   margin: 0;
+   padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--branco-cartao);
+    color: var(--texto-principal);
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+/*container para formulario e ilutração lateral*/
+
+.container-cadastro {
+  min-height: 100vh;  
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 24px;
+}
+
