@@ -11,7 +11,7 @@
 --branco-cartao: #ffffff;
 --borda-campo: #d8dbe6;
 --texto-principal: #1e1e2f;
---texto-segundario: #5c6075;
+--texto-secundario: #5c6075;
 }
 
 * {
@@ -31,10 +31,435 @@ body {
 /*container para formulario e ilutração lateral*/
 
 .container-cadastro {
-  min-height: 100vh;  
+  min-height: 100vh;
+  background-color: var(--fundo-pagina);
   display: flex;
-  align-items: stretch;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px;
+}
+
+.card-cadastro {
+  width: 100%;
+  max-width: 980px;
+  background-color: var(--branco-cartao);
+  border-radius: 20px;
+  padding: 36px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+  align-items: center;
+  box-shadow: 0 18px 40px rgba(68, 56, 118, 0.12);
+}
+
+/* formulario*/
+.painel-formulario {
+    padding: 12px 8px;
+}
+
+/*ilustração*/
+.painel-ilustracao {
+  background-color: var(--cor-roxo);
+  border-radius: 16px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.painel-ilustracao img {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/*adaptação para telas*/
+@media (max-width: 820px) {
+    .container-cadastro {
+        padding: 12px;    
+    }
+
+    .card-cadastro {
+        grid-template-columns: 1fr;
+        border-radius: 16px;
+        padding: 20px 16px;
+    }
+
+    .painel-formulario {
+        padding: 12px 4px;       
+    }
+
+    .painel-ilustracao {
+        padding: 24px 20px;
+    }
+}
+
+/*titulos e textos*/
+.titulo-formulario {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--texto-principal);
+    margin-bottom: 6px;
+}
+
+.subtitulo-formulario {
+    font-size: 0.95rem;
+    color: var(--texto-secundario);
+    margin-bottom: 24px;
+}
+
+/*campos*/
+.grupo-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.grupo-campo label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--texto-secundario);
+    text-transform: none;
+}
+
+.grupo-campo input,
+.grupo-campo select,
+.btn-seletor {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: var(--texto-principal);
+    background-color: var(--branco-cartao);
+    border: 1px solid #d6d3d1;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+    
+.grupo-campo input::placeholder {
+     color: #9aa0b4;    
+}
+
+.btn-seletor {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    text-align: left;
+}
+
+.seletor-sexo {
+    position: relative;
+    width: 100%;
+}
+
+/* Menu suspenso das opções de Sexo */
+.opcoes-sexo {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    width: 100%;
+    background-color: var(--branco-cartao);
+    border: 1px solid #d6d3d1;
+    border-radius: 10px;
+    padding: 6px;
+    box-shadow: 0 10px 24px rgba(30, 30, 47, 0.12);
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.opcoes-sexo[hidden] {
+    display: none;
+}
+
+.opcao-radio {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.93rem;
+    color: var(--texto-principal);
+    transition: background-color 0.15s ease;
+}
+
+.opcao-radio:hover {
+    background-color: #f7f7fb;
+}
+
+.opcao-radio input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--cor-destaque);
+    cursor: pointer;
+}
+
+.opcao-radio span {
+    line-height: 1.2;
+}
+
+.grupo-campo input::placeholder {
+    color: #a8a29e;
+}
+
+.grupo-campo input:focus,
+.grupo-campo select:focus,
+.btn-seletor:focus {
+    border-color: var(--cor-destaque);
+    box-shadow: 0 0 0 3px rgba(228, 58, 18, 0.12);
+}
+
+/*botão principal de envio*/
+  
+.btn-enviar {
+    width: 100%;
+    padding: 13px 20px;
+    margin-top: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: #ffffff;
+    background-color: var(--cor-destaque);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-enviar:hover {
+    background-color: var(--cor-coral);
+}
+
+.btn-enviar:active {
+    transform: scale(0.99);
+}
+
+/*caixinha dos termos e links*/
+.campo-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 4px;
+    margin-bottom: 18px;
+    font-size: 0.88rem;
+    line-height: 1.4;
+    color: var(--texto-principal);
+}
+
+.campo-checkbox input[type="checkbox"] {
+    margin-top: 3px;
+    cursor: pointer;
+}
+
+.campo-checkbox a {
+    color: var(--cor-destaque);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.campo-checkbox a:hover {
+    text-decoration: underline;
+}
+
+.acoes-form {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.btn-cancelar {
+    padding: 10px 22px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: var(--cor-destaque);
+    background-color: var(--branco-cartao);
+    border: 1px solid #f2b8aa;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-cancelar:hover {
+    background-color: rgba(228, 58, 18, 0.06);
+    border-color: var(--cor-destaque);
+}
+
+.acoes-form .btn-enviar {
+    width: auto;
+    margin-top: 0;
+    padding: 10px 24px;
+    border-radius: 8px;
+}
+ 
+/*erro na validação dos campos*/
+.grupo-campo.erro input,
+.grupo-campo.erro select,
+.grupo-campo input.campo-invalido {
+    border-color: var(--cor-destaque);
+    box-shadow: 0 0 0 3px rgba(228, 58, 18, 0.14);
+}
+
+.mensagem-erro {
+    font-size: 0.8rem;
+    color: var(--cor-destaque);
+    min-height: 16px;
+    margin-top: 4px;
+}
+
+/*pagina de conclusão*/
+.pagina-sucesso {
+    min-height: 100vh;
+    background-color: var(--cor-coral);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.conteudo-sucesso {
+    max-width: 640px;
+    text-align: center;
+    color: #ffffff;
+}
+
+.conteudo-sucesso h1 {
+    font-size: 1.8rem;
+    color: var(--cor-roxo);
+    margin-bottom: 12px;
+}
+
+.ilustracao-sucesso {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.ilustracao-sucesso img {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+.btn-voltar {
+    display: inline-block;
+    text-decoration: none;
+    padding: 12px 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: var(--cor-roxo);
+    border-radius: 10px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-voltar:hover {
+    background-color: var(--cor-destaque);
+}
+
+@media (max-width: 820px) {
+    .conteudo-sucesso {
+        padding: 16px;
+        text-align: center;
+    }
+
+    .ilustracao-sucesso img {
+        max-width: 260px;
+    }
+}
+
+/*erro/validação*/
+.grupo-campo.erro input,
+.grupo-campo.erro select {
+    border-color: var(--cor-destaque);
+    box-shadow: 0 0 0 3px rgba(228, 58, 18, 0.14);
+}
+
+.mensagem-erro {
+    font-size: 0.82rem;
+    color: var(--cor-destaque);
+    min-height: 18px;
+}
+
+/*pagina sucesso*/
+.pagina-sucesso {
+  min-height: 100vh;
+  background-color: var(--cor-coral);
+  display: flex;
+  align-items: center;
   justify-content: center;
   padding: 24px;
 }
 
+.conteudo-sucesso {
+  max-width: 640px;
+  text-align: center;
+}
+
+.conteudo-sucesso h1 {
+  font-size: 1.8rem;
+  color: var(--cor-roxo);
+  margin-bottom: 12px;
+}
+
+.conteudo-sucesso p {
+  color: var(--branco-cartao);
+  margin-bottom: 24px;
+}
+
+.ilustracao-sucesso {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ilustracao-sucesso img {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.btn-voltar {
+  display: inline-block;
+  text-decoration: none;
+  padding: 12px 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--cor-roxo);
+  border-radius: 10px;
+  transition: background-color 0.2s ease;
+}
+
+.btn-voltar:hover {
+  background-color: #5c6075;
+}
+
+@media (max-width: 820px) {
+  .card-sucesso {
+    grid-template-columns: 1fr;
+    padding: 24px 20px;
+    text-align: center;
+}
+
+.ilustracao-sucesso img {
+    max-width: 260px;
+  }
+}

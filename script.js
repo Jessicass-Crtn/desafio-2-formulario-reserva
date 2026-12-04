@@ -240,7 +240,7 @@ function validarCampo(nomeCampo) {
         mostrarErro(
         campoData,
         erroData,
-        "Insira uma data de nascimento válida (DD/MM/AAAA) e que não seja no futuro."
+        "Insira uma data de nascimento válida."
       );
       return false;
     }
@@ -253,7 +253,7 @@ function validarCampo(nomeCampo) {
       mostrarErro(
         campoCpf,
         erroCpf,
-        "Insira um CPF válido com 11 números."
+        "Insira um CPF válido."
       );
       return false;
     }
@@ -380,9 +380,9 @@ if (campoTelefone) {
 
    const formularioValido = dataOk && cpfOk && emailOk && telefoneOk;
 
-   if (formularioValido && mensagemSucesso) {
-    mensagemSucesso.hidden = false;
-  }
+if (formularioValido) {
+  window.location.href = "pagina.sucesso.html";
+}
 });
 
 if (botaoCancelar) {
