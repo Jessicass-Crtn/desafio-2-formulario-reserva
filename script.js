@@ -1,5 +1,5 @@
 
-// (aqui vão os campos do 1 ao 6 (formulario)) //
+// (campos do 1 ao 6 (formulario)) //
 
 const formulario = document.getElementById ("form-inscricao");
 const campoData = document.getElementById ("data-nascimento");
@@ -29,7 +29,7 @@ function limparErro (campo, elementoErro) {
     campo.classList.remove("invalido");
 }
 
-// (regras de validação: email, telefone)//
+// (regras de validação:email, telefone)//
 
 function validarEmail (valor){
     const texto = valor.trim();
@@ -46,7 +46,7 @@ function validarTelefone (valor) {
     return apenasNumeros.length === 10 || apenasNumeros.length === 11;
 }
 
-//(regras de validação: data )//
+//(regras de validação:data)//
 
 function validarDataNascimento (valor){
     const texto = valor.trim();
@@ -88,7 +88,7 @@ function validarDataNascimento (valor){
   return dataDigitada <= hoje;
 }
 
-//(regras de validação: cpf )//
+//(regras de validação:cpf)//
 
 function validarCPF(valor) {
   const cpf = valor.replace(/\D/g, "");
@@ -130,6 +130,7 @@ function validarCPF(valor) {
   return true;
 }
 //(botão para selecionar sexo)//
+
   const botaoSexo = document.getElementById("btn-sexo");
   const caixaOpcaoSexo = document.getElementById("opcoes-sexo");
   const radiosSexo = document.querySelectorAll("input[name='sexo']");
@@ -153,6 +154,7 @@ function validarCPF(valor) {
 }
 
 // (campo DD/MM/AAAA data de nascimento)//
+
 function formatarDataNascimento(valor) {
   const apenasNumeros = valor.replace(/\D/g, "").slice(0, 8);
      if (apenasNumeros.length <= 2) {
@@ -171,6 +173,7 @@ function formatarDataNascimento(valor) {
 }
 
 // (campo para DD do contato)//
+
 function formatarTelefone(valor) {
   const apenasNumeros = valor.replace(/\D/g, "").slice(0, 11);
     if (apenasNumeros.length === 0) {
@@ -204,6 +207,7 @@ function formatarTelefone(valor) {
 }
 
 // (campo para pontuações no cpf (.-/))//
+
 function formatarCPF(valor) {
   const apenasNumeros = valor.replace(/\D/g, "").slice(0, 11);
   if (apenasNumeros.length <= 3) {
@@ -234,6 +238,7 @@ function formatarCPF(valor) {
 }
 
 //(campo de validação de data,cpf, email, telefone)//
+
 function validarCampo(nomeCampo) {
     if (nomeCampo === "data") {
     if (!validarDataNascimento(campoData.value)) {
@@ -291,6 +296,7 @@ function validarCampo(nomeCampo) {
 }
 
 // (validação enquanto digita / ao sair de cada campo)//
+
 if (campoData) {
   campoData.addEventListener("input", function () {
     campoData.value = formatarDataNascimento(campoData.value);
@@ -365,6 +371,7 @@ if (campoTelefone) {
 }
 
 //(botoes de cancelamento)//
+
     const botaoCancelar = document.getElementById("btn-cancelar");
     formulario.addEventListener("submit", function (evento) {
     evento.preventDefault();

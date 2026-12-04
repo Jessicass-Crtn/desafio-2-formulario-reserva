@@ -6,26 +6,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title> Ficha de Inscrição — Programa Trilhas</title>
+   <title> Ficha de Inscrição — Programa Trilhas</title>
   
- <!-- Para Amanda: Aqui vai a fonte retrô das letras -->
-
- <link rel="preconnect" href="https://fonts.googleapis.com" /> 
- <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
- <link 
- href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Space+Grotesk:wght@400;500;700&display=swap"
- rel="stylesheet" />
-
-<!-- Aqui vai os arquivo de estilo que você escolheu -->
-
- <link rel= "stylesheet" href="style.css" />
+   <link rel="preconnect" href="https://fonts.googleapis.com" /> 
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+   <link 
+   href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Space+Grotesk:wght@400;500;700&display=swap"
+   rel="stylesheet" />
+  <link rel= "stylesheet" href="style.css" />
 
 </head>
 
 <body>
+
   <div class="container-cadastro">
+
     <main class="card-cadastro">
+
       <section class="painel-formulario">
+
         <header>
           <h1 class="titulo-formulario">Formulário de inscrição</h1>
           <p class="subtitulo-formulario">Preencha os dados abaixo.</p>
@@ -36,27 +35,34 @@
          
           <!-- aqui vai o campo 1: Nome completo -->
     <div class="grupo-campo">
+
        <label for="nome">NOME COMPLETO</label>
        <input type="text" id="nome" name="nome" placeholder="Ex: Maria Silva" />
        <span class="mensagem-erro" id="erro-nome"></span>
+
     </div>
 
 <!-- Campo 2: Data de nascimento (primeira Validação) -->
     <div class="grupo-campo">
+
         <label for="data-nascimento">DATA DE NASCIMENTO</label>
         <input type="text" id="data-nascimento" name="data-nascimento" placeholder="DD/MM/AAAA" maxlength="10" />
         <span class="mensagem-erro" id="erro-data"></span>
+
     </div>
 
 <!-- Campo 3: CPF (Segunda Validação) -->
    <div class="grupo-campo">
+
        <label for="cpf">CPF</label>
        <input type="text" id="cpf" name="CPF" placeholder="000.000.000-00" maxlength="14" />
        <span class="mensagem-erro" id="erro-cpf"></span>
+
     </div>
 
 <!-- Campo 4: Sexo (não validaremos aqui) -->
    <div class="grupo-campo">
+
          <label for="btn-sexo">Sexo</label>
          <div class="seletor-sexo">
          <button type="button" id="btn-sexo" class="btn-seletor">
@@ -64,6 +70,7 @@
          </button>
 
     <div class="opcoes-sexo" id="opcoes-sexo" hidden>
+
        <label class="opcao-radio">
           <input type="radio" name="sexo" value="Feminino" />
           <span>Feminino</span>
@@ -83,53 +90,72 @@
           <input type="radio" name="sexo" value="Prefiro não informar" />
           <span>Prefiro não informar</span>
        </label>
+
     </div>
+
   </div>
+
 </div>
 
 <!-- Campo 5: E-mail (terceira Validação) -->
 <div class="grupo-campo">
+
      <label for="email">E-mail</label>
      <input type="email" id="email" name="email" placeholder="nome@email.com" />
      <span class="mensagem-erro" id="erro-email"></span>
+
 </div>
 
 <!-- Campo 6: Telefone (Quarta Validação) -->
 <div class="grupo-campo">
+
      <label for="telefone">Telefone</label>
      <input type="text" id="telefone" name="telefone" placeholder="(98) 98888-8888" maxlength="15" />
      <span class="mensagem-erro" id="erro-telefone"></span>
+
 </div>
 
  <!-- Caixinha de concordância com os Termos -->
 
   <div class="campo-checkbox">
+
        <input type="checkbox" id="termos" name="termos" />
        <label for="termos">
             Declaro que li e concordo com os <a href="#">Termos e Condições</a> e com a
            <a href="#">Política de Privacidade</a>.
        </label>
+
    </div>
 
  <!-- Os dois botões finais da ficha -->
        <div class="acoes-form">
+
               <button type="button" class="btn-cancelar" id="btn-cancelar">Cancelar</button>
               <button type="submit" class="btn-enviar" id="btn-enviar">Fazer inscrição</button>
+
         </div>
+
        </form>
+
    </section>
 
  <!-- LADO DIREITO: Painel de ilustração!-->
         <aside class="painel-ilustracao">
+
             <img
               src="imagens/img1.png"
               alt="Ilustração decorativa do formulário"
             />
+
         </aside>
+
       </main>
+
     </div>
 
     <script src="script.js"></script>
+
   </body>
+  
 </html>
 
